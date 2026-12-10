@@ -1,3 +1,4 @@
+
 name: Build JCKaraOke Random Ticker APK
 
 on:
@@ -18,13 +19,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Find and extract Android project ZIP
+      - name: Extract Android project
         run: |
           ARCHIVE=$(find . -maxdepth 1 -name '*.zip' | head -n 1)
-          if [ -z "$ARCHIVE" ]; then
-            echo "No project ZIP found"
-            exit 1
-          fi
+          test -n "$ARCHIVE" || { echo "Project ZIP not found"; exit 1; }
           mkdir extracted
           unzip -q "$ARCHIVE" -d extracted
           cp -R extracted/. .
@@ -38,10 +36,10 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK packages
-        run: |
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        with:
+          packages: |
+            platforms;android-35
+            build-tools;35.0.0
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
