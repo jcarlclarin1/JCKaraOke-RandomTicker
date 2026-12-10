@@ -51,8 +51,18 @@ jobs:
         with:
           gradle-version: '8.2.1'
 
+      
       - name: Build APK
-        run: gradle assembleDebug
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for name in ("gradle.properties", "build.gradle"):
+              p = Path(name)
+              if p.exists():
+                  p.write_text(p.read_text().replace("\\n", "\n"))
+          PY
+          gradle assembleDebug
+
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
