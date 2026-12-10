@@ -56,7 +56,7 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          for name in ("gradle.properties", "build.gradle"):
+          for name in ("gradle.properties", "build.gradle", "settings.gradle"):
               p = Path(name)
               if p.exists():
                   p.write_text(p.read_text().replace("\\n", "\n"))
